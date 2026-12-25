@@ -914,11 +914,60 @@ h1,h2,h3,.next-card .nt,.tf-ex,.cal-month,.timer-cta,.upper-week-select select,.
 .timer-full.is-warn .tf-actions button,.timer-full.is-warn .tf-top button{border-color:currentColor;}
 .timer-full.is-warn .tf-bar span{background:currentColor;}
 @media (max-width:600px){#dayDetail>.card>table:not(.log-table) tr:has(td.ex-name){border-radius:22px;}}
+
+/* ============ V6: programmi ============ */
+#progContent>.upper-nav{max-width:760px;margin:0 auto;}
+.back-link{display:inline-flex;align-items:center;min-height:44px;margin:-10px 0 2px;padding:0;border:0;background:none;color:var(--brass);font-size:15px;font-weight:600;cursor:pointer;}
+.back-link[hidden]{display:none;}
+.prog-card{display:block;width:100%;text-align:left;background:var(--panel);color:var(--chalk);border:0;border-radius:24px;padding:19px 20px 20px;margin-bottom:12px;cursor:pointer;}
+.prog-card>span{display:block;}
+.prog-card .pc-top{display:flex;justify-content:space-between;align-items:center;gap:10px;}
+.pc-top b{font-size:22px;font-weight:700;letter-spacing:-.02em;}
+.pc-top em{font-style:normal;font-size:13px;font-weight:700;color:var(--on-brass);background:var(--brass);border-radius:99px;padding:4px 11px;white-space:nowrap;}
+.pc-sub{font-size:15px;margin:4px 0 14px;}
+.prog-card .pc-meta{display:flex;justify-content:space-between;color:var(--chalk-dim);font-size:14px;margin-bottom:8px;}
+.phase{margin:0 0 14px;font-size:15.5px;line-height:1.5;color:var(--chalk-dim);}
+.phase b{color:var(--chalk);}
+.core-pick{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px;}
+.core-pick b{display:block;font-size:16px;}
+.core-pick small{font-size:13.5px;color:var(--chalk-dim);}
+.seg{display:flex;background:var(--panel);border-radius:99px;padding:3px;}
+.seg button{min-height:42px;padding:0 15px;border:0;border-radius:99px;background:none;color:var(--chalk-dim);font-size:14px;font-weight:600;cursor:pointer;}
+.seg button.on{background:var(--brass);color:var(--on-brass);}
+#progDay{--acc:var(--brass);--on-acc:var(--on-brass);}
+#progDay>.card{background:none;padding:0;}
+#progDay .card-head{background:var(--panel);border-radius:26px;padding:20px 18px;margin-bottom:14px;}
+#progDay .card-head h2{font-size:25px;}
+#progDay .card-head h2 small{display:block;font-size:14px;font-weight:600;letter-spacing:0;margin-bottom:5px;color:var(--brass);}
+.block-h{font-size:18px;margin:26px 0 10px;}
+.block-h small{display:block;font-size:14px;font-weight:400;letter-spacing:0;line-height:1.4;color:var(--chalk-dim);margin-top:4px;}
+#progDay .card>table{background:var(--panel);border-radius:22px;}
+.ex-tag{color:var(--brass);font-weight:700;}
+.ex-tempo{display:block;font-weight:500;color:var(--chalk-dim);font-size:14px;}
+.prog-activate{margin:0 0 16px;}
+.prog-info p{font-size:15.5px;line-height:1.55;margin:0 0 12px;color:var(--chalk-dim);max-width:65ch;}
+.prog-info b{color:var(--chalk);}
+.vol{list-style:none;padding:0;margin:0 0 18px;}
+.vol li{display:grid;grid-template-columns:84px 1fr 40px;align-items:center;gap:10px;font-size:14px;padding:5px 0;}
+.vol i{height:8px;border-radius:9px;background:var(--brass);}
+.vol b{text-align:right;}
+.src{padding-left:18px;}
+.src li{margin-bottom:9px;font-size:14.5px;}
+.src a{color:var(--brass);}
+.prog-restart{min-height:46px;border:0;background:none;color:var(--chalk-dim);text-decoration:underline;text-underline-offset:3px;font-size:14.5px;cursor:pointer;}
+@media (max-width:600px){
+  #progDay .card>table{background:none !important;}
+  #progDay .card>table tr:has(td.ex-name){background:var(--panel) !important;border:0 !important;border-radius:22px !important;padding:16px !important;margin-bottom:10px !important;}
+  #progDay .card>table td.ex-name{font-size:18px !important;font-weight:700 !important;}
+  #progDay .card>table td.ex-sets{background:none !important;color:var(--chalk) !important;padding:0 !important;font-size:16px !important;}
+  #progDay .card>table td.ex-cue{font-size:14.5px !important;}
+}
 </style>
 </head>
 <body>
 
 <div class="appbar">
+  <button type="button" class="back-link" id="backLink" hidden>← Programmi</button>
   <div class="appbar-title">
     <h1 id="appTitle">The Standard</h1><span id="appTitleTag">Programma — 8 Settimane</span>
   </div>
@@ -927,7 +976,7 @@ h1,h2,h3,.next-card .nt,.tf-ex,.cal-month,.timer-cta,.upper-week-select select,.
 
 <nav class="botnav" aria-label="Sezioni">
   <button type="button" data-nav="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg>Oggi</button>
-  <button type="button" data-nav="standard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 10v4M6.5 7v10M17.5 7v10M21 10v4M6.5 12h11"/></svg>Programma</button>
+  <button type="button" data-nav="programs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 10v4M6.5 7v10M17.5 7v10M21 10v4M6.5 12h11"/></svg>Programmi</button>
   <button type="button" data-nav="builder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h3c5 0 7 10 12 10h3M3 17h3c2 0 3.500-1.500 5-3.500M14 9c1.200-1.300 2.500-2 4-2h3M18.500 4.500 21 7l-2.500 2.500M18.500 14.500 21 17l-2.500 2.500"/></svg>Crea seduta</button>
   <button type="button" data-nav="calendar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></svg>Calendario</button>
 </nav>
@@ -957,6 +1006,9 @@ h1,h2,h3,.next-card .nt,.tf-ex,.cal-month,.timer-cta,.upper-week-select select,.
   </div>
 </div>
 
+<div id="programsCategory" style="display:none;"><div class="content" id="programsContent"></div></div>
+<div id="progCategory" style="display:none;"><div id="progContent"></div></div>
+
 <div id="builderCategory" style="display:none;">
   <div class="content" id="builderContent"></div>
 </div>
@@ -981,6 +1033,7 @@ h1,h2,h3,.next-card .nt,.tf-ex,.cal-month,.timer-cta,.upper-week-select select,.
         </div>
       </details>
     </div>
+    <div class="freq-filter-wrap"><button type="button" class="complete-btn" id="stdActivate" style="margin:0;" hidden>Inizia questo programma</button></div>
     <div class="content" id="dayDetail"></div>
   </div>
 
@@ -1772,6 +1825,7 @@ function warmupBlock(key){
 function renderDayDetail(){
   const wrap = document.getElementById("dayDetail");
   const id = currentDay;
+  document.getElementById("stdActivate").hidden = activeProg()==="std";
   wrap.dataset.kind = dayMeta[id].kind;
   if(id.startsWith("w")){
     const w = workouts[parseInt(id.slice(1))];
@@ -1957,13 +2011,14 @@ let fromHistory=false;
 function setCategory(cat){
   if(!fromHistory){
     try{
-      if(cat==="home" && currentCategory!=="home" && history.state && history.state.cat){ history.back(); return; }
-      if(cat!=="home" && currentCategory==="home") history.pushState({cat:cat},"");
-      else if(cat!=="home") history.replaceState({cat:cat},"");
+      if(cat!==currentCategory) history.pushState({cat:cat},"");
     }catch(e){}
   }
   if(cat!==currentCategory) window.scrollTo(0,0);
-  if(cat!=="standard") RestTimer.stop();
+  if(cat!==currentCategory) RestTimer.stop();
+  document.getElementById("backLink").hidden = !(cat==="standard"||cat==="prog");
+  document.getElementById("programsCategory").style.display = cat==="programs" ? "block" : "none";
+  document.getElementById("progCategory").style.display = cat==="prog" ? "block" : "none";
   currentCategory = cat;
   document.getElementById("catHome").style.display = cat==="home" ? "none" : "inline-flex";
   document.getElementById("homeCategory").style.display = cat==="home" ? "block" : "none";
@@ -1976,8 +2031,15 @@ function setCategory(cat){
   document.getElementById("calendarCategory").style.display = cat==="calendar" ? "block" : "none";
   document.getElementById("guideCategory").style.display = cat==="guide" ? "block" : "none";
   document.getElementById("bwCategory").style.display = cat==="bw" ? "block" : "none";
-  document.querySelectorAll("[data-nav]").forEach(b=>{ if(b.dataset.nav===cat) b.setAttribute("aria-current","page"); else b.removeAttribute("aria-current"); });
+  document.querySelectorAll("[data-nav]").forEach(b=>{ if(b.dataset.nav===(cat==="standard"||cat==="prog"?"programs":cat)) b.setAttribute("aria-current","page"); else b.removeAttribute("aria-current"); });
   if(cat==="home"){ renderHomeResume(); renderHomeStats(); }
+  if(cat==="programs"||cat==="prog"){
+    const p=PROGRAMS[progKey];
+    document.getElementById("appTitle").textContent = cat==="programs" ? "Programmi" : p.name;
+    document.getElementById("appSub").textContent = cat==="programs" ? "Scegline uno e portalo fino in fondo" : p.sub;
+    cat==="programs" ? renderPrograms() : renderProg();
+    return;
+  }
   if(cat==="calendar"){
     document.getElementById("appTitle").textContent="Calendario";
     document.getElementById("appTitleTag").textContent="Diario";
@@ -1988,14 +2050,14 @@ function setCategory(cat){
   if(cat==="home"){
     document.getElementById("appTitle").textContent="The Standard";
     document.getElementById("appTitleTag").textContent="Programma";
-    document.getElementById("appSub").textContent="Manubri e corpo libero, 8 settimane";
+    document.getElementById("appSub").textContent="Allenamenti a casa, manubri e corpo libero";
   } else if(cat==="builder"){
     document.getElementById("appTitle").textContent="Crea seduta";
     document.getElementById("appTitleTag").textContent="Forza su misura";
     document.getElementById("appSub").textContent="Una seduta di forza con gli esercizi che scegli";
     renderBuilder();
   } else if(cat==="standard"){
-    document.getElementById("appTitle").textContent="Programma";
+    document.getElementById("appTitle").textContent="The Standard";
     document.getElementById("appTitleTag").textContent="8 settimane";
     document.getElementById("appSub").textContent='48 allenamenti e 3 test in 8 settimane';
   } else if(cat==="upper"){
@@ -2029,6 +2091,7 @@ function setCategory(cat){
   }
 }
 document.getElementById("catHome").onclick=()=>setCategory("home");
+document.getElementById("backLink").onclick=()=>setCategory("programs");
 window.addEventListener("popstate",e=>{
   if(FullTimer.isOpen()){ FullTimer.close(); try{ history.pushState({cat:currentCategory},""); }catch(err){} return; }
   fromHistory=true;
@@ -3497,6 +3560,19 @@ function wireWeights(root){
 }
 /* Varianti selezionabili per esercizio del programma (tendina come il peso) */
 const EX_VARIANTS={
+ "Dumbbell Pullover":["Pull-Up (con sbarra)","Chin-Up (con sbarra)","Inverted Row (sotto un tavolo solido)"],
+ "Deficit Push-Up":["Push-Up","Incline Push-Up (mani rialzate)","Dumbbell Floor Press"],
+ "Decline Push-Up (piedi rialzati)":["Push-Up","Incline Push-Up (mani rialzate)","Pike Push-Up"],
+ "Dumbbell Bulgarian Split Squat":["Split Squat (corpo libero)","Dumbbell Reverse Lunge"],
+ "Cyclist Squat (talloni rialzati, manubrio)":["Dumbbell Goblet Squat","Wall Sit"],
+ "Dumbbell B-Stance RDL":["Dumbbell Romanian Deadlift","Single-Leg RDL (corpo libero)"],
+ "Sliding Leg Curl (a terra)":["DB Lying Leg Curl","Single-Leg Glute Bridge"],
+ "Dumbbell Strict Press":["Dumbbell Arnold Press","Pike Push-Up"],
+ "Dumbbell Chest Fly (a terra)":["Dumbbell Squeeze Press","Wide Push-Up"],
+ "Crunch con manubrio al petto":["Crunch (corpo libero)","V-Up"],
+ "Leg Raise (a terra)":["Hanging Knee Raise (con sbarra)","Reverse Crunch"],
+ "Side Plank Hip Dips":["Side Plank (tenuta)","Bicycle Crunch"],
+ "Dumbbell Swing":["Dumbbell Romanian Deadlift","Glute Bridge (corpo libero)"],
  "Superman Pull":["Superman T-Raise (a terra)","Prone Swimmer"],
  "Bent-Over Dumbbell Row":["Single-Arm Dumbbell Row","Renegade Row (posizione plank)"],
  "Single-Arm Dumbbell Row":["Bent-Over Dumbbell Row","Renegade Row (posizione plank)"],
@@ -3577,6 +3653,18 @@ function renderHomeResume(){
   const el=document.getElementById("homeResume"); if(!el) return;
   let html="";
   if(!store.available){ html+=`<div class="store-warn">I dati (log e completamento) restano solo per questa sessione: la memoria del browser non è disponibile in questo contesto. Scarica il file e aprilo nel tuo browser per salvarli in modo permanente.</div>`; }
+  const act=activeProg();
+  if(act!=="std"){
+    const u=progNext(act), p=PROGRAMS[act];
+    if(u){
+      const x=progParse(u);
+      html+=`<button type="button" class="next-card" id="nextBtn"><div class="nk">${progUnits(act).some(progDone)?"Prossima seduta":"Inizia da qui"}</div><div class="nt">${x.day.t}</div><div class="nm">${p.name}, settimana ${x.w}, circa ${progMinutes(u,coreMode())} min</div>
+      <ul>${progRows(u,coreMode()).map(r=>`<li><span>${PX[r.x][0].replace(/\s*\(.*\)/,"")}</span><span>${escAttr(r.sets+" x "+r.reps)}</span></li>`).join("")}</ul><div class="ncta">Apri la seduta</div></button>`;
+    } else html+=`<button type="button" class="next-card" id="nextBtn"><div class="nk">Programma finito</div><div class="nt">${p.name}</div><div class="nm">Scegli il prossimo, oppure ricomincia con pesi più alti</div><div class="ncta" style="margin-top:16px;">Vedi i programmi</div></button>`;
+    el.innerHTML=html;
+    document.getElementById("nextBtn").onclick=()=>u?openProgram(act,u):setCategory("programs");
+    return;
+  }
   const next=nextUp(), last=store.data.last;
   if(next){
     const w=next.startsWith("w")?workouts[parseInt(next.slice(1))]:null;
@@ -3672,7 +3760,7 @@ function programPct(prefix, total){
 })();
 
 /* ---- Navigazione indietro + swipe dal bordo (mobile) ---- */
-function goBack(){ if(currentCategory==="home") return false; setCategory("home"); return true; }
+function goBack(){ if(currentCategory==="home") return false; setCategory(currentCategory==="standard"||currentCategory==="prog"?"programs":"home"); return true; }
 (function(){
   let x0=0,y0=0,t0=0,tracking=false; const EDGE=28,DX=70,DYMAX=45,TMAX=700;
   document.addEventListener("touchstart",e=>{ if(e.touches.length!==1){tracking=false;return;} const t=e.touches[0]; tracking=t.clientX<=EDGE && currentCategory!=="home"; x0=t.clientX;y0=t.clientY;t0=Date.now(); },{passive:true});
@@ -4215,7 +4303,7 @@ function renderHomeStats(){
   if(tiles){ tiles.innerHTML=`
     <div class="cal-tile"><div class="ct-num">${n}</div><div class="ct-lab">questa settimana</div></div>
     <div class="cal-tile"><div class="ct-num">${streak}</div><div class="ct-lab">${streak===1?"giorno di fila":"giorni di fila"}</div></div>
-    <div class="cal-tile"><div class="ct-num">${programPct("std|w",Object.keys(workouts).length)}%</div><div class="ct-lab">del programma</div></div>`; }
+    <div class="cal-tile"><div class="ct-num">${progPctOf(activeProg())}%</div><div class="ct-lab">del programma</div></div>`; }
 }
 function downloadBackup(){
   try{
@@ -4314,11 +4402,11 @@ function nextUp(){
   return todo.slice(lastDone+1).find(id=>!store.data.done["std|"+id]) || todo.find(id=>!store.data.done["std|"+id]) || null;
 }
 function setCountOf(scheme){ const m=String(scheme).match(/^(\d+)\s*x\s/i); return m?parseInt(m[1]):0; }
-function setDots(program, unitId, i, scheme){
+function setDots(program, unitId, i, scheme, rest){
   const n=setCountOf(scheme); if(!n) return "";
   const key=program+"|"+unitId+"|"+i;
   const done=(store.data.sets&&store.data.sets[key])||0;
-  let h=`<div class="set-dots" role="group" aria-label="Serie completate" data-skey="${escAttr(key)}">`;
+  let h=`<div class="set-dots" role="group" aria-label="Serie completate" data-skey="${escAttr(key)}"${rest?` data-restsec="${rest}"`:""}>`;
   for(let s=1;s<=n;s++) h+=`<button type="button" class="set-dot${s<=done?" on":""}" data-set="${s}" aria-pressed="${s<=done}" aria-label="Serie ${s}">${s}</button>`;
   return h+`</div>`;
 }
@@ -4338,6 +4426,7 @@ function previousWeight(unitId, name){
 }
 function lastWeightHtml(unitId, name){
   if(!usesWeight(name)) return "";
+  if(unitId.includes("-")){ const q=prevProgWeight(unitId,name); return q?`Ultima volta <b>${escAttr(fmtW(q.w))}</b> (${q.where})`:""; }
   const p=previousWeight(unitId,name);
   return p?`Ultima volta <b>${escAttr(fmtW(p.w))}</b> (workout ${p.num})`:"";
 }
@@ -4354,7 +4443,7 @@ function wireSets(root){
       if(now>was){
         const all=[...root.querySelectorAll(".set-dot")];
         if(all.every(d=>d.classList.contains("on"))){ RestTimer.stop(); toast("Tutte le serie fatte ✓"); }
-        else RestTimer.start(restSeconds());
+        else RestTimer.start(Number(box.dataset.restsec)||restSeconds());
       }
     }));
   });
@@ -4434,7 +4523,7 @@ const RestTimer=(function(){
    Il tempo è calcolato dall'orologio, quindi resta giusto anche se il telefono sospende la pagina. */
 const FullTimer=(function(){
   const PREP=5;
-  let el=null,cfg=null,acc=0,t0=0,running=false,ended=false,iv=null,lastBeep=null,opener=null;
+  let el=null,cfg=null,acc=0,t0=0,running=false,ended=false,iv=null,lastBeep=null,tone=null,opener=null;
   const q=s=>el.querySelector(s);
   const elapsed=()=>acc+(running?(Date.now()-t0)/1000:0);
   function build(){
@@ -4486,6 +4575,13 @@ const FullTimer=(function(){
       if(e<0){
         const s=Math.ceil(-e); text("Si parte tra",String(s),nm(cfg.ex[0]),cfg.ex[0][1],cleanCue(cfg.ex[0][2]),""); timeEl.classList.add("warn"); count(s,"p"); q(".tf-bar span").style.width="0"; return;
       }
+      if(cfg.work){
+        const m=Math.floor(e/60), s=e-m*60, on=s<cfg.work, lf=Math.ceil((on?cfg.work:60)-s), cur=cfg.ex[m], nxt=cfg.ex[m+1];
+        text(`Minuto ${m+1} di ${cfg.minutes}`,String(lf),on?cur[0]:"Riposo",on?cur[1]:"",on?cur[2]:"",nxt?"Poi: "+nxt[0]+(nxt[0]===cur[0]?", "+nxt[1].toLowerCase():""):"Ultimo minuto");
+        el.classList.toggle("is-warn",on&&lf<=5);
+        const g=(on?"g":"r")+m; if(tone!==g){ tone=g; if(running) Sound.beep(on?880:440,.5); } else count(lf,g);
+        q(".tf-bar span").style.width=(e/total*100)+"%"; return;
+      }
       const min=Math.floor(e/60), left=Math.ceil(60-(e-min*60)), r=cfg.ex[min%n], nx=min+1<cfg.minutes?cfg.ex[(min+1)%n]:null;
       text(`Minuto ${min+1} di ${cfg.minutes} · round ${Math.floor(min/n)+1} di ${Math.ceil(cfg.minutes/n)}`,String(left),nm(r),r[1],cleanCue(r[2]),nx?"Poi: "+nm(nx)+", "+nx[1]:"Ultimo minuto");
       if(left<=5) el.classList.add("is-warn");
@@ -4501,7 +4597,7 @@ const FullTimer=(function(){
   function count(s,tag){ const k=tag+s; if(s<=3&&s>0&&lastBeep!==k){ lastBeep=k; if(running) Sound.beep(520,.14); } }
   function open(c){
     if(!el) build(); RestTimer.stop(); Sound.unlock();
-    opener=document.activeElement; cfg=c; el.dataset.type=c.type; acc=0; ended=false; lastBeep=null;
+    opener=document.activeElement; cfg=c; el.dataset.type=c.type; acc=0; ended=false; lastBeep=null; tone=null;
     q(".tf-bar").style.visibility=c.type==="emom"?"visible":"hidden"; q(".tf-time").classList.toggle("long",c.type!=="emom");
     paintMute(); el.hidden=false; document.body.style.overflow="hidden";
     clearInterval(iv); iv=setInterval(paint,100); resume(); q('[data-a="main"]').focus();
@@ -4537,6 +4633,239 @@ function wireTimers(root, id){
   });
 }
 
+/* ============== V6: PROGRAMMI PER CASA ==============
+   Programmi originali, costruiti sulla ricerca citata in PROG_SOURCES e ispirati ai
+   principi pubblici di Marcus Filly (Functional Bodybuilding) e Jay Maryniak (JTM FIT).
+   Libreria: chiave -> [nome, indicazione, muscoli diretti, muscoli indiretti] */
+const PX={
+  gob:["Dumbbell Goblet Squat","Petto alto, scendi più che puoi senza perdere la schiena",["Gambe"],["Glutei"]],
+  cyc:["Cyclist Squat (talloni rialzati, manubrio)","Talloni su un libro spesso, ginocchia avanti, busto dritto",["Gambe"],[]],
+  bss:["Dumbbell Bulgarian Split Squat","Piede dietro su sedia o divano, scendi in verticale",["Gambe","Glutei"],[]],
+  rl:["Dumbbell Reverse Lunge","Passo indietro lungo, spingi dal tallone davanti",["Gambe","Glutei"],[]],
+  rack:["Dumbbell Rack Squat (un solo manubrio)","Manubrio su una spalla, non farti inclinare di lato",["Gambe"],["Glutei","Core"]],
+  rdl:["Dumbbell Romanian Deadlift","Fianchi indietro, manubri vicini alle gambe, senti allungare i femorali",["Femorali","Glutei"],[]],
+  srdl:["Dumbbell B-Stance RDL","Quasi tutto il peso sulla gamba davanti, bacino in linea",["Femorali","Glutei"],[]],
+  ht:["Dumbbell Glute Bridge","Pausa di 1 secondo in alto, non inarcare la schiena",["Glutei"],["Femorali"]],
+  slc:["Sliding Leg Curl (a terra)","Talloni su un panno, bacino alto, scivola lentamente",["Femorali"],["Glutei"]],
+  calf:["Dumbbell Calf Raise (su un gradino)","Allunga bene in basso, pausa in alto",["Polpacci"],[]],
+  fp:["Dumbbell Floor Press","Gomiti a circa 45°, sfiora il pavimento senza rimbalzo",["Petto"],["Tricipiti","Spalle"]],
+  sfp:["Dumbbell Floor Press (un braccio alla volta)","Tieni fermo il busto mentre spingi da un lato",["Petto"],["Tricipiti","Core"]],
+  pu:["Deficit Push-Up","Mani su due rialzi stabili, scendi oltre la linea delle mani",["Petto"],["Tricipiti","Spalle"]],
+  dpu:["Decline Push-Up (piedi rialzati)","Piedi su sedia o divano, corpo in linea",["Petto"],["Spalle","Tricipiti"]],
+  fly:["Dumbbell Chest Fly (a terra)","Gomiti morbidi, apri lentamente fino a terra",["Petto"],[]],
+  row:["Bent-Over Dumbbell Row","Schiena piatta, tira i gomiti verso i fianchi",["Schiena"],["Bicipiti"]],
+  sar:["Single-Arm Dumbbell Row","Appoggiati a una sedia, allunga bene in basso",["Schiena"],["Bicipiti"]],
+  po:["Dumbbell Pullover","A terra, braccia quasi tese, porta il peso dietro la testa",["Schiena"],["Petto"]],
+  rf:["Dumbbell Rear Fly","Busto inclinato, apri largo senza slancio",["Spalle"],["Schiena"]],
+  ohp:["Dumbbell Strict Press","Glutei e addome stretti, niente spinta di gambe",["Spalle"],["Tricipiti"]],
+  arn:["Dumbbell Arnold Press","Ruota i palmi mentre sali, discesa lenta",["Spalle"],["Tricipiti"]],
+  hk:["Half-Kneeling Dumbbell Press","In ginocchio su una gamba, costole basse",["Spalle"],["Tricipiti","Core"]],
+  lat:["Dumbbell Lateral Raise","Fino all'altezza delle spalle, discesa in 2-3 secondi",["Spalle"],[]],
+  cur:["Standing Dumbbell Bicep Curl","Gomiti fermi, distendi del tutto in basso",["Bicipiti"],[]],
+  ham:["Hammer Curl","Presa neutra, niente dondolio",["Bicipiti"],[]],
+  tri:["Overhead Dumbbell Tricep Extension","Gomiti stretti, allunga bene dietro la testa",["Tricipiti"],[]],
+  sku:["Dumbbell Skull Crusher (a terra)","Solo l'avambraccio si muove",["Tricipiti"],[]],
+  thr:["Dumbbell Thruster","Squat completo, usa la spinta per portare su i manubri",["Gambe","Spalle"],["Glutei","Tricipiti"]],
+  ren:["Renegade Row (posizione plank)","Piedi larghi, il bacino non ruota",["Schiena"],["Core","Bicipiti"]],
+  swi:["Dumbbell Swing","Spinta di anca, le braccia guidano soltanto",["Glutei","Femorali"],[]],
+  /* core */
+  cru:["Crunch con manubrio al petto","Arrotola le vertebre, espira in alto, 1 secondo di stretta",["Core"],[]],
+  rev:["Reverse Crunch","Stacca il bacino da terra, scendi lentamente",["Core"],[]],
+  hol:["Hollow Hold","Zona lombare incollata a terra; piega le ginocchia se si stacca",["Core"],[]],
+  sid:["Side Plank Hip Dips","Sfiora terra col fianco e risali, spalla sopra il gomito",["Core"],[]],
+  woo:["Dumbbell Woodchopper (in piedi)","Ruota busto e anche insieme, dal basso all'alto",["Core"],[]],
+  sui:["Dumbbell Suitcase March","Un manubrio di lato, marcia sul posto senza piegarti",["Core"],[]],
+  leg:["Leg Raise (a terra)","Scendi solo finché la schiena resta giù",["Core"],[]],
+  llp:["Plank lungo (gomiti avanti)","Gomiti davanti alle spalle, glutei stretti",["Core"],[]],
+  dea:["Dead Bug con manubri","Braccio e gamba opposti, lentissimo",["Core"],[]]
+};
+/* Blocchi: ogni blocco è un esercizio singolo o una coppia da alternare.
+   Riga: [chiave, serie, ripetizioni, tempo, "+" se dalla settimana 3 si aggiunge una serie] */
+const PROGRAMS={
+  fb:{name:"Full Body Pump",sub:"Tutto il corpo, 3 giorni a settimana",perWeek:3,
+    who:"Se vuoi il massimo risultato con pochi giorni. È quello da cui partire.",
+    how:["Ogni muscolo lavora 2 o 3 volte a settimana.","Gli esercizi in coppia allenano muscoli diversi: mentre uno lavora, l'altro recupera."],
+    days:[
+      {t:"Full Body A",f:"Petto, schiena, gambe",warm:"chestback",b:[[["fp",3,"8-12","","+"],["row",3,"8-12","","+"]],[["gob",3,"10-15","","+"],["slc",3,"8-12"]],[["lat",3,"12-20"],["cur",3,"10-15"]]]},
+      {t:"Full Body B",f:"Femorali, spalle, braccia",warm:"legsglutes",b:[[["rdl",3,"8-12","","+"]],[["ohp",3,"8-12","","+"],["po",3,"10-15"]],[["dpu",3,"8-15"],["rf",3,"12-20"]],[["tri",3,"10-15"],["calf",3,"12-20"]]]},
+      {t:"Full Body C",f:"Gambe, petto, schiena",warm:"legsglutes",b:[[["bss",3,"8-12/lato","","+"]],[["pu",3,"8-15","","+"],["sar",3,"8-12/lato","","+"]],[["cyc",2,"12-15"],["ht",3,"12-15"]],[["ham",3,"10-15"],["sku",2,"10-15"]]]}
+    ]},
+  ul:{name:"Alto e Basso",sub:"Metà corpo per volta, 4 giorni a settimana",perWeek:4,
+    who:"Se preferisci concentrarti su metà corpo alla volta. Rispetto a Full Body Pump dà più lavoro a gambe, glutei e spalle; petto e schiena restano simili.",
+    how:["Due giorni per la parte alta e due per la parte bassa.","Schema consigliato: lunedì, martedì, giovedì, venerdì."],
+    days:[
+      {t:"Alto 1",f:"Spinta e tirata pesanti",warm:"chestback",b:[[["fp",3,"6-10","","+"],["row",3,"6-10","","+"]],[["ohp",3,"8-12","","+"],["po",3,"10-15"]],[["lat",3,"12-20"],["cur",3,"8-12"]],[["tri",3,"10-15"]]]},
+      {t:"Basso 1",f:"Quadricipiti e femorali",warm:"legsglutes",b:[[["bss",3,"8-12/lato","","+"]],[["rdl",3,"8-12","","+"]],[["cyc",3,"12-15"],["slc",3,"8-12"]],[["calf",3,"12-20"]]]},
+      {t:"Alto 2",f:"Pump: petto, spalle, braccia",warm:"biceptricep",b:[[["pu",3,"8-15","","+"],["sar",3,"10-12/lato","","+"]],[["fly",3,"12-15"],["rf",3,"12-20"]],[["arn",2,"10-12"],["ham",3,"10-15"]],[["lat",3,"15-20"],["sku",3,"10-15"]]]},
+      {t:"Basso 2",f:"Glutei e gambe",warm:"legsglutes",b:[[["srdl",3,"8-12/lato","","+"]],[["gob",3,"10-15","","+"]],[["rl",3,"10-12/lato"]],[["ht",3,"12-20"],["calf",3,"12-20"]]]}
+    ]},
+  tp:{name:"Forma e Tempo",sub:"Lento e controllato, 3 giorni a settimana",perWeek:3,
+    who:"Se hai manubri leggeri o vuoi muoverti meglio mentre metti muscolo. Ispirato al metodo di Marcus Filly.",
+    how:["I quattro numeri del tempo sono i secondi di discesa, pausa in basso, salita e pausa in alto. 3-1-1-1 vuol dire: 3 secondi giù, 1 fermo, 1 su, 1 fermo.","Molto lavoro su un lato alla volta, per correggere le differenze tra destra e sinistra."],
+    days:[
+      {t:"Squat e tirata",f:"Gambe, schiena, bicipiti",warm:"legsglutes",b:[[["cyc",3,"8-12","3-1-1-1","+"],["sar",3,"8-10/lato","2-0-1-2","+"]],[["bss",3,"6-8/lato","3-0-1-0"],["po",3,"10-12","3-1-1-0"]],[["ham",3,"8-12","3-0-1-1"],["rf",3,"12-15","2-0-1-2"]]]},
+      {t:"Spinta e cerniera",f:"Petto, spalle, femorali",warm:"chestback",b:[[["rdl",3,"8-10","4-1-1-1","+"],["fp",3,"8-12","3-0-1-1","+"]],[["hk",3,"6-8/lato","3-1-1-1"],["slc",3,"6-10","4-0-1-0"]],[["pu",3,"8-12","3-0-1-1"],["lat",3,"12-15","3-0-1-1"]]]},
+      {t:"Un lato alla volta",f:"Tutto il corpo, equilibrio",warm:"legsglutes",b:[[["rack",3,"8/lato","3-0-1-1","+"],["sfp",3,"8-10/lato","3-0-1-1","+"]],[["srdl",3,"8/lato","3-0-1-1"],["sar",3,"8-10/lato","3-1-1-1","+"]],[["ht",2,"12-15","2-0-1-2"],["tri",3,"10-12","3-1-1-0"]],[["cur",2,"8-12","3-0-1-1"]]]}
+    ]},
+  ci:{name:"Circuito 30",sub:"A tempo, 30 minuti più il core, 3 giorni a settimana",perWeek:3,circuit:true,
+    who:"Se hai poco tempo e vuoi anche fiato. Ispirato ai circuiti con manubri di JTM FIT.",
+    how:["8 esercizi, 3 minuti ciascuno: in ogni minuto lavori, poi riposi. Il timer fa tutto da solo.","Scegli un peso con cui arrivi a fine lavoro con 1 o 2 ripetizioni ancora possibili. Negli esercizi su un lato, cambia a metà."],
+    days:[
+      {t:"Circuito A",f:"Tutto il corpo",warm:"emomA",b:[[["gob",3,""]],[["fp",3,""]],[["row",3,""]],[["rdl",3,""]],[["ohp",3,""]],[["rl",3,""]],[["cur",3,""]],[["tri",3,""]]]},
+      {t:"Circuito B",f:"Potenza e schiena",warm:"emomB",b:[[["thr",3,""]],[["ren",3,""]],[["swi",3,""]],[["dpu",3,""]],[["sar",3,""]],[["cyc",3,""]],[["lat",3,""]],[["ham",3,""]]]},
+      {t:"Circuito C",f:"Petto, gambe, spalle",warm:"emomC",b:[[["bss",3,""]],[["pu",3,""]],[["row",3,""]],[["srdl",3,""]],[["arn",3,""]],[["fly",3,""]],[["rf",3,""]],[["sku",3,""]]]}
+    ]}
+};
+/* Core: "Base" usa i primi due esercizi, "Focus" tutti e tre. Al quarto giorno il core riposa. */
+const PROG_CORE=[
+  [["cru","10-15"],["rev","10-15"],["hol","20-40\""]],
+  [["sid","10-15/lato"],["woo","10-12/lato"],["sui","30-40\"/lato"]],
+  [["leg","8-15"],["llp","20-40\""],["dea","8-10/lato"]]
+];
+const CORE_OPTS=[["off","Senza"],["base","Base"],["focus","Focus"]];
+const PHASES=[
+  ["Trova i pesi","Fermati quando potresti fare ancora 3 ripetizioni."],
+  ["Prendi il ritmo","Fermati quando potresti farne ancora 2."],
+  ["Più volume","Una serie in più sugli esercizi principali, 2 ripetizioni di margine."],
+  ["Più intensità","Stesse serie, 1 o 2 ripetizioni di margine."],
+  ["Settimana piena","1 ripetizione di margine; nell'ultima serie di braccia e spalle puoi arrivare al limite."],
+  ["Scarico","Meno serie e 4 ripetizioni di margine. Serve a recuperare: non saltarla."]
+];
+const CI_WORK=[40,40,45,45,50,30];
+const PROG_SOURCES=[
+  ["Volume settimanale e crescita muscolare (Pelland e altri)","https://sportrxiv.org/index.php/server/preprint/view/460"],
+  ["Full body o split: stessi risultati a parità di volume (2024)","https://pubmed.ncbi.nlm.nih.gov/38595233/"],
+  ["Carichi leggeri e pesanti: crescita simile","https://pubmed.ncbi.nlm.nih.gov/28834797/"],
+  ["Piegamenti e panca a confronto (2017)","https://pubmed.ncbi.nlm.nih.gov/29541130/"],
+  ["Recuperi tra le serie (2024)","https://pubmed.ncbi.nlm.nih.gov/39205815/"],
+  ["Esercizi in coppia: stessa crescita in meno tempo (2025)","https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12011898/"],
+  ["Crunch e leg raise all'ecografia","https://pmc.ncbi.nlm.nih.gov/articles/PMC10824285/"],
+  ["Marcus Filly, allenamenti a casa","https://functional-bodybuilding.com/blogs/articles/home-workouts-with-functional-bodybuilding"],
+  ["JTM FIT, circuito con manubri 40/20","https://strongeraf.com/2020/07/16/dumbbell-bodyweight-blaster-workout-jay-maryniak/"]
+];
+
+const progUnits=k=>{ const u=[]; for(let w=1;w<=PHASES.length;w++) PROGRAMS[k].days.forEach((d,i)=>u.push(k+"-"+w+"-"+(i+1))); return u; };
+function progParse(unit){ const [k,w,d]=unit.split("-"); return {k,w:+w,d:+d,p:PROGRAMS[k],day:PROGRAMS[k].days[+d-1]}; }
+const coreMode=()=>["off","base","focus"].includes(store.data.coreMode)?store.data.coreMode:"base";
+const activeProg=()=>PROGRAMS[store.data.active]?store.data.active:"std";
+/* Righe della seduta, già adattate alla settimana. Il core sta in fondo, così gli indici dei pesi non cambiano. */
+function progRows(unit, mode){
+  const {p,w,d,day}=progParse(unit), out=[], deload=w===6;
+  day.b.forEach((bl,bi)=>bl.forEach(([x,s,reps,tempo,plus],i)=>{
+    let sets=s+(plus&&w>=3&&!deload?1:0); if(deload) sets=2;
+    const pair=bl.length>1;
+    out.push({x,sets,reps:p.circuit?CI_WORK[w-1]+"\"":reps,tempo:tempo||"",block:bi,tag:pair?String.fromCharCode(65+bi)+(i+1):"",
+      rest:p.circuit?0:pair&&i===0?30:plus?90:75});
+  }));
+  const c=PROG_CORE[d-1];
+  if(mode!=="off"&&c) c.slice(0,mode==="focus"?3:2).forEach(([x,reps],i)=>out.push({x,sets:deload?1:mode==="focus"&&i<2?3:2,reps,tempo:"",block:"core",tag:"",rest:45}));
+  return out;
+}
+function progMinutes(unit, mode){
+  let sec=300; const {p}=progParse(unit);
+  progRows(unit,mode).forEach(r=>{ if(p.circuit&&r.block!=="core") sec+=r.sets*60; else sec+=r.sets*((/lato/.test(r.reps)?70:40)+(r.tempo?12:0)+r.rest); });
+  return Math.round(sec/300)*5;
+}
+/* Serie settimanali per muscolo: 1 se diretto, 0,5 se indiretto */
+function progVolume(k, week, mode){
+  const v={};
+  PROGRAMS[k].days.forEach((_,i)=>progRows(k+"-"+week+"-"+(i+1),mode).forEach(r=>{
+    PX[r.x][2].forEach(m=>v[m]=(v[m]||0)+r.sets); PX[r.x][3].forEach(m=>v[m]=(v[m]||0)+r.sets/2);
+  }));
+  return v;
+}
+const progDone=u=>!!store.data.done["pr|"+u];
+function progNext(k){
+  const u=progUnits(k); let last=-1; u.forEach((x,i)=>{ if(progDone(x)) last=i; });
+  return u.slice(last+1).find(x=>!progDone(x))||u.find(x=>!progDone(x))||null;
+}
+const progPctOf=k=>{ if(k==="std") return programPct("std|w",48); const u=progUnits(k); return Math.round(u.filter(progDone).length/u.length*100); };
+/* Ultimo peso dello stesso movimento: prima le sedute precedenti, poi (se ricominci) le altre */
+function prevProgWeight(unit, name){
+  const k=unit.split("-")[0], u=progUnits(k), at=u.indexOf(unit), target=moveKey(name), db=store.data.db||{};
+  for(const x of [...u.slice(0,at).reverse(),...u.slice(at+1).reverse()]){
+    const rows=progRows(x,"focus");
+    for(let i=0;i<rows.length;i++){ const w=db["pr|"+x+"|"+i]; if(w&&moveKey(savedVariant("pr",x,i)||PX[rows[i].x][0])===target) return {w,where:"settimana "+x.split("-")[1]}; }
+  }
+  return null;
+}
+
+let progKey="fb", progUnit="fb-1-1";
+function openProgram(k, unit){
+  if(k==="std"){ if(unit) currentDay=unit; setCategory("standard"); setTab("workouts"); selectDay(currentDay); return; }
+  progKey=k; progUnit=unit||progNext(k)||k+"-1-1"; setCategory("prog"); window.scrollTo(0,0);
+}
+function activateProgram(k){ store.data.active=k; store.save(); toast("Ora è il programma nella home"); }
+function renderPrograms(){
+  const act=activeProg(), item=(k,name,sub,meta)=>`<button type="button" class="prog-card" data-open="${k}">
+    <span class="pc-top"><b>${name}</b>${k===act?'<em>In corso</em>':""}</span><span class="pc-sub">${sub}</span>
+    <span class="pc-meta"><span>${meta}</span><span>${progPctOf(k)}%</span></span><span class="card-prog-bar"><span style="width:${progPctOf(k)}%"></span></span></button>`;
+  const mode=coreMode(), el=document.getElementById("programsContent");
+  const cards={std:item("std","The Standard","Forza ed EMOM, 3 o 6 giorni a settimana","8 settimane, 20-42 min")};
+  Object.keys(PROGRAMS).forEach(k=>{ const p=PROGRAMS[k], m=p.days.map((_,i)=>progMinutes(k+"-3-"+(i+1),mode)); const a=Math.min(...m),b=Math.max(...m); cards[k]=item(k,p.name,p.sub,"6 settimane, "+(a===b?a:a+"-"+b)+" min"); });
+  el.innerHTML=[act,...Object.keys(cards).filter(k=>k!==act)].map(k=>cards[k]).join("");
+  el.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>openProgram(b.dataset.open));
+}
+function renderProg(){
+  const {k,w,d,p,day}=progParse(progUnit), mode=coreMode(), rows=progRows(progUnit,mode), el=document.getElementById("progContent"), units=progUnits(k), at=units.indexOf(progUnit), done=progDone(progUnit);
+  const wk=[1,2,3,4,5,6];
+  const table=(list)=>`<table><thead><tr><th>Esercizio</th><th>Serie x Rip</th><th>Come</th><th>Registra</th></tr></thead><tbody>${list.map(r=>{
+    const i=rows.indexOf(r), X=PX[r.x], scheme=r.sets+" x "+r.reps, nm=savedVariant("pr",progUnit,i)||X[0];
+    return `<tr><td class="ex-name">${r.tag?`<span class="ex-tag">${r.tag}</span> `:""}<span class="ex-nm">${escAttr(nm)}</span></td><td class="ex-sets">${scheme}${r.tempo?`<span class="ex-tempo">tempo ${r.tempo}</span>`:""}</td><td class="ex-cue">${X[1]}</td>
+    <td class="ex-ctl">${p.circuit&&r.block!=="core"?"":setDots("pr",progUnit,i,scheme,r.rest)}<div class="ctl-row">${weightSelect("pr",progUnit,i,X[0])}${variantSelect("pr",progUnit,i,X[0])}</div><div class="last-w" data-unit="${progUnit}">${lastWeightHtml(progUnit,nm)}</div></td></tr>`; }).join("")}</tbody></table>`;
+  const main=rows.filter(r=>r.block!=="core"), core=rows.filter(r=>r.block==="core");
+  let body="";
+  if(p.circuit) body=`<button type="button" class="timer-cta" data-circuit><span>Avvia il circuito<small>${main.reduce((a,r)=>a+r.sets,0)} minuti, ${CI_WORK[w-1]}" di lavoro e ${60-CI_WORK[w-1]}" di riposo</small></span><i aria-hidden="true">▶</i></button>`+table(main);
+  else day.b.forEach((bl,bi)=>{ const l=main.filter(r=>r.block===bi);
+    body+=`<h3 class="block-h">${l.length>1?`Coppia ${String.fromCharCode(65+bi)}<small>Alterna i due esercizi: 30" tra l'uno e l'altro, ${l[1].rest}" alla fine del giro</small>`:`${PX[l[0].x][0]}<small>${l[0].rest}" di recupero tra le serie</small>`}</h3>`+table(l); });
+  const vol=progVolume(k,3,mode), mus=["Petto","Schiena","Spalle","Gambe","Glutei","Femorali","Bicipiti","Tricipiti","Polpacci","Core"].filter(m=>vol[m]);
+  el.innerHTML=`
+    <div class="upper-nav"><div class="upper-week-select"><select id="progWeek" aria-label="Scegli la settimana">${wk.map(n=>`<option value="${n}"${n===w?" selected":""}>Settimana ${n}</option>`).join("")}</select><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></span></div>
+      <div class="upper-sess-chips">${p.days.map((x,i)=>{ const u=k+"-"+w+"-"+(i+1); return `<button type="button" class="chip strength${u===progUnit?" selected":""}${progDone(u)?" done":""}" data-unit="${u}">${i+1}<small>${x.t.replace(/^(Full Body|Circuito) /,"Giorno ").replace("Un lato alla volta","Un lato").replace("Spinta e cerniera","Spinta").replace("Squat e tirata","Tirata")}</small></button>`; }).join("")}</div></div>
+    <div class="plates">${wk.map(n=>`<div class="plate${n===w?" active":""}"><span class="plate-fill" style="width:${p.days.filter((_,i)=>progDone(k+"-"+n+"-"+(i+1))).length/p.days.length*100}%"></span></div>`).join("")}</div>
+    <div class="content"><div id="progDay">
+      ${activeProg()!==k?`<button type="button" class="complete-btn prog-activate" id="progActivate">Inizia questo programma</button>`:""}
+      <p class="phase"><b>${PHASES[w-1][0]}.</b> ${p.circuit&&w===3?"Più lavoro e meno riposo in ogni minuto, 2 ripetizioni di margine.":p.circuit&&w===4?"Stessi tempi, prova ad aumentare i pesi.":PHASES[w-1][1]}</p>
+      <div class="core-pick"><div><b>Core in più</b><small>${core.length?"Alla fine della seduta":mode==="off"?"Nessun esercizio extra":"In questa seduta il core riposa"}</small></div><div class="seg" role="group" aria-label="Core in più">${CORE_OPTS.map(([v,l])=>`<button type="button" data-core="${v}" class="${v===mode?"on":""}" aria-pressed="${v===mode}">${l}</button>`).join("")}</div></div>
+      <div class="card"><div class="card-head"><h2><small>${p.name}, circa ${progMinutes(progUnit,mode)} min</small>${day.t}</h2></div><div class="meta-row"><span>${day.f}</span></div>
+      ${warmupBlock(day.warm)}
+      ${body}
+      ${core.length?`<h3 class="block-h">Core<small>${mode==="focus"?"Tre":"Due"} esercizi, 45" di recupero</small></h3>`+table(core):""}
+      ${completionToggle("pr",progUnit,p.name+" · "+day.t)}
+      <div class="day-steps">${at>0?`<button type="button" data-unit="${units[at-1]}">← Precedente</button>`:""}${at<units.length-1?`<button type="button" class="${done?"go":""}" data-unit="${units[at+1]}">Successiva →</button>`:""}</div></div>
+      <details class="fold"><summary>Come funziona</summary><div class="prog-info">
+        <p>${p.who}</p>${p.how.map(t=>`<p>${t}</p>`).join("")}
+        <p><b>Quando aumentare il peso.</b> Quando arrivi al numero più alto di ripetizioni in tutte le serie, la volta dopo sali di peso e riparti dal numero più basso. Se hai solo manubri leggeri, rallenta la discesa o passa a un lato alla volta.</p>
+        <p><b>Serie a settimana</b> (settimana 3, contando mezza serie per i muscoli che aiutano)</p>
+        <ul class="vol">${mus.map(m=>`<li><span>${m}</span><i style="width:${Math.min(100,vol[m]/24*100)}%"></i><b>${String(vol[m]).replace(".",",")}</b></li>`).join("")}</ul>
+        <p><b>Ti serve:</b> manubri, una sedia o un divano stabile, un tappetino. La schiena lavora solo in rematori e pullover: se hai una sbarra, scegli le trazioni tra le varianti del pullover.</p>
+        <p>Se senti un dolore acuto o articolare fermati e cambia esercizio.</p>
+        <p>Programma originale, ispirato ai principi pubblici degli autori citati: non è un loro programma ufficiale.</p>
+        <p><b>Fonti</b></p><ul class="src">${PROG_SOURCES.map(([t,u])=>`<li><a href="${u}" target="_blank" rel="noopener">${t}</a></li>`).join("")}</ul>
+      </div></details>
+      ${units.some(progDone)?`<button type="button" class="prog-restart" id="progRestart">Ricomincia da capo</button>`:""}
+    </div></div>`;
+  const go=u=>{ progUnit=u; RestTimer.stop(); renderProg(); };
+  document.getElementById("progWeek").onchange=e=>go(k+"-"+e.target.value+"-"+d);
+  el.querySelectorAll(".chip[data-unit]").forEach(b=>b.onclick=()=>go(b.dataset.unit));
+  el.querySelectorAll(".day-steps [data-unit]").forEach(b=>b.onclick=()=>{ go(b.dataset.unit); window.scrollTo(0,0); });
+  el.querySelectorAll("[data-core]").forEach(b=>b.onclick=()=>{ store.data.coreMode=b.dataset.core; store.save(); renderProg(); const n=el.querySelector('[data-core="'+b.dataset.core+'"]'); if(n) n.focus({preventScroll:true}); });
+  const ac=document.getElementById("progActivate"); if(ac) ac.onclick=()=>{ activateProgram(k); renderProg(); };
+  const rs=document.getElementById("progRestart"); if(rs) rs.onclick=()=>{
+    if(!confirm("Ricominciare "+p.name+" dalla settimana 1? I pesi e il calendario restano.")) return;
+    const stamp="arc"+Date.now()+"|";
+    units.forEach(u=>{ const dk="pr|"+u; if(store.data.done[dk]){ store.data.done[stamp+u]=store.data.done[dk]; delete store.data.done[dk]; } });
+    Object.keys(store.data.sets||{}).forEach(x=>{ if(x.startsWith("pr|"+k+"-")) delete store.data.sets[x]; });
+    store.save(); go(k+"-1-1"); window.scrollTo(0,0);
+  };
+  const ci=el.querySelector("[data-circuit]"); if(ci) ci.onclick=()=>{
+    const list=[]; main.forEach(r=>{ const i=rows.indexOf(r), nm=savedVariant("pr",progUnit,i)||PX[r.x][0]; for(let s=1;s<=r.sets;s++) list.push([nm,"Serie "+s+" di "+r.sets,PX[r.x][1]]); });
+    FullTimer.open({type:"emom",minutes:list.length,ex:list,work:CI_WORK[w-1],onDone(){ if(!progDone(progUnit)){ store.data.done["pr|"+progUnit]={d:todayISO(),l:p.name+" · "+day.t}; store.save(); toast("Completato ✓"); } renderProg(); }});
+  };
+  wireSets(el); wireWeights(el); wireVariants(el);
+  wireCompletion(el,()=>{ RestTimer.stop(); renderProg(); });
+}
+
 /* ============== INIT ============== */
 function syncPrefs(){ trainingDaysPerWeek = store.data.freq===3 ? 3 : 6; }
 syncPrefs();
@@ -4565,6 +4894,7 @@ renderLowerPlates();
 renderLowerWeekNav();
 renderLowerDayDetail();
 renderOnGuide();
+document.getElementById("stdActivate").onclick=()=>{ activateProgram("std"); renderDayDetail(); };
 renderHomeResume();
 renderHomeStats();
 initCal();
