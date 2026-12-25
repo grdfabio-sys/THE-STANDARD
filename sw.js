@@ -1,6 +1,6 @@
 /* Uso offline. La pagina arriva prima dalla rete, così gli aggiornamenti si vedono
    subito; senza connessione si usa l'ultima copia salvata. */
-const CACHE = "the-standard-v1";
+const CACHE = "the-standard-v2";
 const SHELL = ["./", "manifest.webmanifest", "icon-192.png", "icon-512.png"];
 
 self.addEventListener("install", e => {
